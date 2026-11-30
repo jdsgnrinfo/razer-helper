@@ -1,6 +1,6 @@
 # Builds the installer: publishes the app, then packages it with Inno Setup.
 # Needs the .NET 10 SDK and Inno Setup 6 (https://jrsoftware.org/isinfo.php).
-param([string]$Version = "1.1.0")
+param([string]$Version = "0.1.2")
 
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
@@ -11,6 +11,7 @@ if (Test-Path $publish) { Remove-Item $publish -Recurse -Force }
 # One exe that needs the .NET Desktop Runtime installed (the installer checks for it).
 dotnet publish (Join-Path $root "src\RazerHelper\RazerHelper.csproj") `
     -c Release -r win-x64 --self-contained false `
+    -p:Version=$Version `
     -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false `
     -o $publish
 if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed" }

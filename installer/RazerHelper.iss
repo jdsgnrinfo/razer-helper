@@ -6,7 +6,7 @@
 ; later, only for the one action that needs it (stopping Razer's services).
 
 #ifndef AppVersion
-  #define AppVersion "1.1.0"
+  #define AppVersion "0.1.2"
 #endif
 
 ; The oldest .NET major version the app runs on. Newer ones are accepted too.
