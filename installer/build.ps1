@@ -8,11 +8,12 @@ $publish = Join-Path $root "publish"
 
 if (Test-Path $publish) { Remove-Item $publish -Recurse -Force }
 
-# One exe that needs the .NET Desktop Runtime installed (the installer checks for it).
+# Self-contained single exe with the .NET Desktop Runtime bundled (no separate runtime install needed).
 dotnet publish (Join-Path $root "src\RazerHelper\RazerHelper.csproj") `
-    -c Release -r win-x64 --self-contained false `
+    -c Release -r win-x64 --self-contained true `
     -p:Version=$Version `
-    -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false `
+    -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+    -p:DebugType=None -p:DebugSymbols=false `
     -o $publish
 if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed" }
 
